@@ -26,21 +26,22 @@ button.alt,.btn.alt{background:var(--card);color:var(--blue)}button.wa{backgroun
 .b{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.75rem;font-weight:600;background:var(--soft);color:var(--mute)}.b.ok{color:var(--ok)}.b.bad{color:var(--bad)}.b.in{color:var(--blue)}
 .msg{background:var(--soft);border-left:4px solid var(--blue);padding:9px 12px;border-radius:8px;margin-bottom:10px}.msg.e{border-color:var(--bad)}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav a{flex:1;text-align:center;padding:10px 2px;font-size:.74rem;color:var(--mute);cursor:pointer}nav a.on{color:var(--blue);font-weight:700}
+nav a{flex:1;text-align:center;padding:10px 2px;font-size:.7rem;color:var(--mute);cursor:pointer}nav a.on{color:var(--blue);font-weight:700}
 .sheet{background:#fff;color:#1c2630;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;font-size:.88rem}
 .sh{display:flex;gap:12px;align-items:center;border-bottom:3px solid #1f5fa8;padding-bottom:8px;margin-bottom:8px}.sh img{height:70px;max-width:35%;object-fit:contain}
 .lf{background:#1f5fa8;color:#fff;font-weight:700;padding:12px;border-radius:10px}.co{color:#1f5fa8;font-size:1.05rem}
 .ttl{background:#1f5fa8;color:#fff;display:flex;justify-content:space-between;padding:6px 10px;font-weight:700;border-radius:4px;margin-bottom:8px}
 .sheet table{width:100%;border-collapse:collapse}.sheet td,.sheet th{padding:5px 4px;border-bottom:1px solid #d9e0e7;text-align:left;vertical-align:top}.sheet th{background:#eef3f9;font-size:.75rem}.sheet .n{text-align:right;white-space:nowrap}
 .sheet .gt td{font-weight:700;background:#eef3f9}.sheet small{color:#5b6670}.ov{overflow-x:auto}
+.rt{width:100%;border-collapse:collapse;font-size:.8rem}.rt th,.rt td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.rt th{background:var(--soft);color:var(--mute)}.rt .n{text-align:right}.rt tfoot td{font-weight:700;background:var(--soft)}
 @media print{nav,.noprint,.msg{display:none!important}body{background:#fff}.sheet{border:0}}
 </style></head><body><main id="app"></main>
 <nav id="nav"></nav>
 <script src="jspdf.umd.min.js"></script><script src="jspdf.plugin.autotable.min.js"></script>
 <script>
 /* ===== COMPANY DETAILS - edit here only ===== */
-const CO={name:"Safe Logistics Packers And Movers",gst:"19HPEPK69651Z3",email:"safelogisticspackersandmovers@gmail.com",
-addr:"A38 Lake View Park Road, Kolkata - 700 035",ph:"7605868111 & 8986297875",gstRate:18,dueDays:7,cc:"91"};
+const CO={name:"Safe Logistics Packers And Movers",gst:"19HPEPK6965J1Z3",email:"safelogisticspackersandmovers@gmail.com",
+addr:"A38 Lake View Park Road, Kolkata - 700 035",ph:"7605868111 & 8986297875",gstRate:18,dueDays:7,cc:"91",sc:"19"};  /* sc = your state code = first 2 digits of your GSTIN */
 const DEF_LOGO="data:image/jpeg;base64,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"; /* default logo; owner can replace it in Settings */
 const CATS=["packing","loading","transport","unloading","unpacking","insurance","storage","other"];
 const MODES=[["cash","Cash"],["upi","UPI"],["bank","Bank transfer"],["cheque","Cheque"],["card","Card"]];
@@ -48,6 +49,19 @@ const FLOW={booked:"in_transit",in_transit:"delivered",delivered:"closed"};
 const KEY="sl_billing_v1";
 let D={cust:[],docs:[],seq:{},logo:""};
 let V={v:"home",id:null,tab:"INV",dr:null,cf:null,msg:"",err:false,from:"",to:"",rs:null,busy:false};
+const STATES={"01":"Jammu & Kashmir","02":"Himachal Pradesh","03":"Punjab","04":"Chandigarh","05":"Uttarakhand","06":"Haryana","07":"Delhi","08":"Rajasthan","09":"Uttar Pradesh","10":"Bihar","11":"Sikkim","12":"Arunachal Pradesh","13":"Nagaland","14":"Manipur","15":"Mizoram","16":"Tripura","17":"Meghalaya","18":"Assam","19":"West Bengal","20":"Jharkhand","21":"Odisha","22":"Chhattisgarh","23":"Madhya Pradesh","24":"Gujarat","26":"Dadra & Nagar Haveli and Daman & Diu","27":"Maharashtra","29":"Karnataka","30":"Goa","31":"Lakshadweep","32":"Kerala","33":"Tamil Nadu","34":"Puducherry","35":"Andaman & Nicobar Islands","36":"Telangana","37":"Andhra Pradesh","38":"Ladakh","97":"Other Territory"};
+const A36="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function gstinErr(g){g=(g||"").trim().toUpperCase();if(g.length!==15)return"GSTIN must be exactly 15 characters (you have "+g.length+").";
+if(!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g))return"GSTIN format is wrong. It looks like 19ABCDE1234F1Z5.";
+if(!STATES[g.slice(0,2)])return"The first two digits are not a valid state code.";
+let t=0;for(let i=0;i<14;i++){const p=A36.indexOf(g[i])*(i%2?2:1);t+=Math.floor(p/36)+p%36}
+if(A36[(36-t%36)%36]!==g[14])return"This GSTIN is not genuine (the last character does not match). Please re-check it.";return""}
+const phoneNorm=p=>(p||"").replace(/[\s\-()]/g,"").replace(/^(\+91|91|0)(?=\d{10}$)/,"");
+function phoneErr(p){const x=phoneNorm(p);if(!/^[6-9]\d{9}$/.test(x))return"Enter a valid 10-digit Indian mobile number (starts with 6, 7, 8 or 9).";
+if(/^(\d)\1{9}$/.test(x)||"01234567890123456789".includes(x)||"98765432109876543210".includes(x))return"That number looks fake. Enter the real mobile number.";return""}
+const mailOk=e=>/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(e);
+const posOf=c=>c.t==="b2b"&&c.g?c.g.slice(0,2):(c.st||CO.sc);
+const stOpts=v=>Object.entries(STATES).map(([k,n])=>`<option value="${k}" ${k===v?"selected":""}>${n} (${k})</option>`).join("");
 const T=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const r2=x=>Math.round((+x+Number.EPSILON)*100)/100;
@@ -56,13 +70,13 @@ const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4)
 const addDays=(d,n)=>{const t=new Date(d+"T00:00");t.setDate(t.getDate()+n);return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const fd=d=>d?new Date(d+"T00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"-";
 const lab=s=>String(s).replace("_"," ").replace(/^./,c=>c.toUpperCase());
-function load(){try{const s=localStorage.getItem(KEY);if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}D.cust.forEach(c=>{c.t=c.t||"b2c";c.st=c.st||CO.sc;c.g=c.g||""})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D));return true}catch(e){msg("Could not save: phone storage is full or blocked.",1);return false}}
 function msg(m,e){V.msg=m;V.err=!!e;render()}
 function nextNo(p){const y=new Date().getFullYear(),k=p+y;D.seq[k]=(D.seq[k]||0)+1;return p+"-"+y+"-"+String(D.seq[k]).padStart(4,"0")}
 function calc(d){const sub=r2(d.items.reduce((s,i)=>s+r2(i.q*i.r),0));let ds=d.dt==="pct"?r2(sub*d.dv/100):r2(d.dv);ds=Math.min(ds,sub);
-const tx=r2(sub-ds),g=r2(tx*d.gst/100),c=r2(g/2),paid=r2((d.pay||[]).reduce((s,p)=>s+p.a,0)),tot=r2(tx+g);
-return{sub,ds,tx,g,c,s:r2(g-c),tot,paid,bal:r2(tot-paid)}}
+const tx=r2(sub-ds),g=r2(tx*d.gst/100),inter=!!d.pos&&d.pos!==CO.sc,c=inter?0:r2(g/2),paid=r2((d.pay||[]).reduce((s,p)=>s+p.a,0)),tot=r2(tx+g);
+return{sub,ds,tx,g,c,s:inter?0:r2(g-c),i:inter?g:0,inter,tot,paid,bal:r2(tot-paid)}}
 function st(d){if(d.type==="QTN")return d.st;const t=calc(d);return t.bal<=0?"paid":(d.due<today()?"overdue":t.paid>0?"partial":"issued")}
 const cls=s=>({paid:"ok",accepted:"ok",delivered:"ok",overdue:"bad",converted:"in",partial:"in",in_transit:"in"}[s]||"");
 const badge=s=>`<span class="b ${cls(s)}">${lab(s)}</span>`;
@@ -76,7 +90,7 @@ inv.forEach(d=>{const t=calc(d);d.pay.forEach(p=>{if(p.d>=s&&p.d<=e)rev+=p.a});
 if(d.date>=s&&d.date<=e){billed+=t.tot;top[d.cid]=(top[d.cid]||0)+t.tot}
 pend+=t.bal;if(t.bal>0&&d.due<today())over+=t.bal;if(d.mv==="booked"||d.mv==="in_transit")act++});
 const tc=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5);
-return `<h2>Dashboard</h2><div class="card"><div class="g2"><div><label>From</label><input type="date" id="f_s" value="${s}" onchange="rng()"></div><div><label>To</label><input type="date" id="f_e" value="${e}" onchange="rng()"></div></div></div>
+return `${gstinErr(CO.gst)?`<div class="msg e"><b>Check your company GSTIN.</b> The number saved in this app (${esc(CO.gst)}) is not a valid GSTIN: ${gstinErr(CO.gst)} Correct it in index.html (CO.gst) before issuing tax invoices.</div>`:""}<h2>Dashboard</h2><div class="card"><div class="g2"><div><label>From</label><input type="date" id="f_s" value="${s}" onchange="rng()"></div><div><label>To</label><input type="date" id="f_e" value="${e}" onchange="rng()"></div></div></div>
 <div class="g2"><div class="stat"><small>Revenue received</small><b>${inr(rev)}</b></div><div class="stat"><small>Billed</small><b>${inr(billed)}</b></div>
 <div class="stat"><small>Pending dues</small><b>${inr(pend)}</b></div><div class="stat"><small>Overdue</small><b style="color:var(--bad)">${inr(over)}</b></div>
 <div class="stat"><small>Active moves</small><b>${act}</b></div><div class="stat"><small>Customers</small><b>${D.cust.length}</b></div></div>
@@ -85,18 +99,27 @@ ${D.cust.length?"":'<div class="msg">Start by adding a customer under Customers.
 function rng(){V.from=T("f_s").value;V.to=T("f_e").value;render()}
 
 function custs(){return `<div class="row between"><h2>Customers</h2><button onclick="V.cf={};render()">+ New</button></div>
-${V.cf?cform():""}<div class="card">${D.cust.map(c=>`<div class="li" onclick="go('cd',${c.id})"><div><b>${esc(c.name)}</b><br><small>${esc(c.phone)}</small></div><span class="muted">›</span></div>`).join("")||'<span class="muted">No customers yet.</span>'}</div>`}
-function cform(){const c=V.cf;return `<div class="card"><label>Name</label><input id="c_n" value="${esc(c.name)}"><label>Phone (10 digits)</label><input id="c_p" inputmode="tel" value="${esc(c.phone)}">
-<label>Email</label><input id="c_e" type="email" value="${esc(c.email)}"><label>Pickup address</label><textarea id="c_o" rows="2">${esc(c.o)}</textarea><label>Drop address</label><textarea id="c_d" rows="2">${esc(c.d)}</textarea>
+${V.cf?cform():""}<div class="card">${D.cust.map(c=>`<div class="li" onclick="go('cd',${c.id})"><div><b>${esc(c.name)}</b><br><small>${esc(c.phone)}${c.t==="b2b"?" · GSTIN "+esc(c.g):""}</small></div><span class="muted">›</span></div>`).join("")||'<span class="muted">No customers yet.</span>'}</div>`}
+function cfSync(){const c=V.cf;if(!T("c_n"))return;c.name=T("c_n").value;c.phone=T("c_p").value;c.email=T("c_e").value;c.o=T("c_o").value;c.d=T("c_d").value;c.t=T("c_t").value;if(T("c_g"))c.g=T("c_g").value;if(T("c_s"))c.st=T("c_s").value}
+function cfType(){cfSync();render()}
+function cform(){const c=V.cf,b=c.t==="b2b";return `<div class="card"><label>Customer type</label><select id="c_t" onchange="cfType()"><option value="b2c" ${b?"":"selected"}>Individual / consumer (B2C)</option><option value="b2b" ${b?"selected":""}>Business with GSTIN (B2B)</option></select>
+<label>${b?"Business name (as on GST certificate)":"Name"}</label><input id="c_n" value="${esc(c.name)}">
+${b?`<label>Customer GSTIN (15 characters)</label><input id="c_g" maxlength="15" autocapitalize="characters" placeholder="19ABCDE1234F1Z5" value="${esc(c.g)}" oninput="this.value=this.value.toUpperCase()"><small class="muted">The state is taken from the first two digits and decides CGST + SGST or IGST.</small>`:`<label>State</label><select id="c_s">${stOpts(c.st||CO.sc)}</select>`}
+<label>Mobile number (10 digits)</label><input id="c_p" inputmode="tel" maxlength="14" placeholder="98XXXXXXXX" value="${esc(c.phone)}">
+<label>Email (optional)</label><input id="c_e" type="email" value="${esc(c.email)}"><label>Pickup address</label><textarea id="c_o" rows="2">${esc(c.o)}</textarea><label>Drop address</label><textarea id="c_d" rows="2">${esc(c.d)}</textarea>
 <div class="row" style="margin-top:10px"><button onclick="saveCust(${c.id||0})">Save customer</button><button class="alt" onclick="V.cf=null;render()">Cancel</button></div></div>`}
-function saveCust(id){const n=T("c_n").value.trim(),p=T("c_p").value.replace(/[\s\-()]/g,"");
-if(n.length<2)return msg("Enter the customer name.",1);if(!/^\+?\d{10,15}$/.test(p))return msg("Enter a valid phone number (10 to 15 digits).",1);
-const o={name:n,phone:p,email:T("c_e").value.trim(),o:T("c_o").value.trim(),d:T("c_d").value.trim()};
+function saveCust(id){cfSync();const c=V.cf,b=c.t==="b2b",n=c.name.trim(),p=phoneNorm(c.phone),g=(c.g||"").trim().toUpperCase();
+if(n.length<2)return msg("Enter the customer name.",1);
+if(b){const e=gstinErr(g);if(e)return msg(e,1);const dup=D.cust.find(x=>x.g===g&&x.id!==id);if(dup)return msg("This GSTIN is already saved for "+dup.name+".",1)}
+else if(!STATES[c.st||CO.sc])return msg("Choose the customer state.",1);
+const e2=phoneErr(c.phone);if(e2)return msg(e2,1);
+if(c.email.trim()&&!mailOk(c.email.trim()))return msg("That email address is not valid.",1);
+const o={name:n,phone:p,email:c.email.trim(),o:c.o.trim(),d:c.d.trim(),t:b?"b2b":"b2c",g:b?g:"",st:b?g.slice(0,2):(c.st||CO.sc)};
 if(id)Object.assign(cust(id),o);else{o.id=Date.now();D.cust.push(o)}
 if(save()){V.cf=null;msg("Customer saved.")}}
 function custDetail(){const c=cust(V.id),ds=D.docs.filter(d=>d.cid==c.id);let b=0,p=0;ds.filter(d=>d.type==="INV").forEach(d=>{const t=calc(d);b+=t.tot;p+=t.paid});
-return `<div class="row between"><h2>${esc(c.name)}</h2><button class="alt" onclick="V.cf=cust(${c.id});render()">Edit</button></div>${V.cf?cform():""}
-<div class="card">${esc(c.phone)}${c.email?"<br>"+esc(c.email):""}<br><small class="muted">From: ${esc(c.o)||"-"}<br>To: ${esc(c.d)||"-"}</small></div>
+return `<div class="row between"><h2>${esc(c.name)}</h2><button class="alt" onclick="V.cf=Object.assign({},cust(${c.id}));render()">Edit</button></div>${V.cf?cform():""}
+<div class="card">${c.t==="b2b"?`<span class="b in">B2B</span> GSTIN <b>${esc(c.g)}</b><br>`:`<span class="b">B2C</span> `}${STATES[c.st]||""} (${esc(c.st)})<br>${esc(c.phone)}${c.email?"<br>"+esc(c.email):""}<br><small class="muted">From: ${esc(c.o)||"-"}<br>To: ${esc(c.d)||"-"}</small></div>
 <div class="g2"><div class="stat"><small>Billed</small><b>${inr(b)}</b></div><div class="stat"><small>Outstanding</small><b>${inr(b-p)}</b></div></div>
 <div class="row" style="margin:10px 0"><button onclick="newDoc('QTN',${c.id})">New quotation</button><button class="alt" onclick="newDoc('INV',${c.id})">New invoice</button></div>
 <h3>History</h3><div class="card">${ds.slice().reverse().map(dli).join("")||'<span class="muted">No documents yet.</span>'}</div>`}
@@ -106,33 +129,37 @@ return `<div class="row between"><h2>${V.tab==="INV"?"Invoices":"Quotations"}</h
 <div class="card">${l.map(dli).join("")||'<span class="muted">Nothing here yet.</span>'}</div>`}
 
 function newDoc(type,cid){if(!D.cust.length){V.v="cust";return msg("Add a customer first.",1)}
-const c=cust(cid||D.cust[0].id);V.v="edit";V.dr={type,cid:c.id,date:today(),due:addDays(today(),type==="INV"?CO.dueDays:15),from:c.o||"",to:c.d||"",mv:"",
+const c=cust(cid||D.cust[0].id);V.v="edit";V.dr={type,cid:c.id,date:today(),due:addDays(today(),type==="INV"?CO.dueDays:15),from:c.o||"",to:c.d||"",mv:"",pos:posOf(c),
 items:[{c:"packing",d:"",q:1,r:""}],dt:"amt",dv:0,gst:CO.gstRate,notes:""};render()}
 function editDoc(id){const d=D.docs.find(x=>x.id==id);V.v="edit";V.dr=JSON.parse(JSON.stringify(d));render()}
-function sync(){const d=V.dr;if(!d||!T("d_c"))return;d.cid=+T("d_c").value;d.date=T("d_d").value;d.due=T("d_u").value;d.from=T("d_f").value;d.to=T("d_t").value;
+function sync(){const d=V.dr;if(!d||!T("d_c"))return;d.cid=+T("d_c").value;d.pos=T("d_pos").value;d.date=T("d_d").value;d.due=T("d_u").value;d.from=T("d_f").value;d.to=T("d_t").value;
 d.dt=T("d_dt").value;d.dv=+T("d_dv").value||0;d.gst=+T("d_g").value||0;d.notes=T("d_n").value;
 d.items=[...document.querySelectorAll(".item")].map(e=>({c:e.querySelector("[data-k=c]").value,d:e.querySelector("[data-k=d]").value,q:+e.querySelector("[data-k=q]").value||0,r:e.querySelector("[data-k=r]").value}))}
 function live(){sync();const t=calc({...V.dr,items:V.dr.items.map(i=>({q:i.q,r:+i.r||0})),pay:[]});T("tt").innerHTML=tot(t,V.dr.gst)}
 const tot=(t,gr)=>`<div class="row between"><span>Subtotal</span><span>${inr(t.sub)}</span></div><div class="row between"><span>Discount</span><span>- ${inr(t.ds)}</span></div>
-<div class="row between"><span>${+gr?"GST (after discount)":"GST"}</span><span>${+gr?inr(t.g):"Exempt"}</span></div><div class="row between"><b>Total</b><b>${inr(t.tot)}</b></div>`;
+<div class="row between"><span>${+gr?(t.inter?"IGST (after discount)":"CGST + SGST (after discount)"):"GST"}</span><span>${+gr?inr(t.g):"Exempt"}</span></div><div class="row between"><b>Total</b><b>${inr(t.tot)}</b></div>`;
+function cchg(){sync();const c=cust(V.dr.cid);V.dr.pos=posOf(c);V.dr.from=c.o||"";V.dr.to=c.d||"";render()}
+function posChg(){sync();render()}
 function addRow(){sync();V.dr.items.push({c:"other",d:"",q:1,r:""});render()}
 function delRow(n){sync();V.dr.items.splice(n,1);if(!V.dr.items.length)V.dr.items.push({c:"other",d:"",q:1,r:""});render()}
 function editor(){const d=V.dr,inv=d.type==="INV";
-return `<h2>${d.id?"Edit ":"New "}${inv?"invoice":"quotation"}</h2><div class="card"><label>Customer</label><select id="d_c" ${d.id?"disabled":""}>${D.cust.map(c=>`<option value="${c.id}" ${c.id==d.cid?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+return `<h2>${d.id?"Edit ":"New "}${inv?"invoice":"quotation"}</h2><div class="card"><label>Customer</label><select id="d_c" ${d.id?"disabled":""} onchange="cchg()">${D.cust.map(c=>`<option value="${c.id}" ${c.id==d.cid?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
 <div class="g2"><div><label>Date</label><input type="date" id="d_d" value="${d.date}"></div><div><label>${inv?"Due date":"Valid until"}</label><input type="date" id="d_u" value="${d.due}"></div></div>
-<label>Moving from</label><input id="d_f" value="${esc(d.from)}"><label>Moving to</label><input id="d_t" value="${esc(d.to)}"></div>
+<label>Moving from</label><input id="d_f" value="${esc(d.from)}"><label>Moving to</label><input id="d_t" value="${esc(d.to)}">
+<label>Place of supply (state)</label><select id="d_pos" onchange="posChg()">${stOpts(d.pos||CO.sc)}</select>
+<div class="muted"><small>${cust(d.cid).t==="b2b"?"B2B customer, GSTIN "+esc(cust(d.cid).g):"B2C customer"}. Tax: <b>${(d.pos||CO.sc)===CO.sc?"CGST + SGST (same state)":"IGST (other state)"}</b></small></div></div>
 <div class="card"><b>Charges</b>${d.items.map((i,n)=>`<div class="item"><select data-k="c" oninput="live()">${CATS.map(c=>`<option ${c===i.c?"selected":""} value="${c}">${lab(c)}</option>`).join("")}</select>
 <input data-k="d" placeholder="Description" value="${esc(i.d)}"><div class="g3"><input data-k="q" type="number" step="any" inputmode="decimal" placeholder="Qty" value="${i.q}" oninput="live()"><input data-k="r" type="number" step="any" inputmode="decimal" placeholder="Rate ₹" value="${esc(i.r)}" oninput="live()"><button class="x" onclick="delRow(${n})">✕</button></div></div>`).join("")}
 <button class="alt" style="margin-top:10px" onclick="addRow()">+ Add charge</button>
 <div class="g2"><div><label>Discount type</label><select id="d_dt" oninput="live()"><option value="amt" ${d.dt==="amt"?"selected":""}>Flat ₹</option><option value="pct" ${d.dt==="pct"?"selected":""}>Percent %</option></select></div>
 <div><label>Discount</label><input id="d_dv" type="number" step="any" inputmode="decimal" value="${d.dv}" oninput="live()"></div></div>
-<label>GST %</label><input id="d_g" type="number" step="any" inputmode="decimal" value="${d.gst}" oninput="live()"><label>Notes</label><textarea id="d_n" rows="2">${esc(d.notes)}</textarea>
+<label>GST rate</label><select id="d_g" oninput="live()">${[0,5,12,18,28].concat([0,5,12,18,28].includes(+d.gst)?[]:[+d.gst]).map(g=>`<option value="${g}" ${g==d.gst?"selected":""}>${g===0?"0% (exempt)":g+"%"}</option>`).join("")}</select><label>Notes</label><textarea id="d_n" rows="2">${esc(d.notes)}</textarea>
 <div id="tt" style="margin-top:10px">${tot(calc({...d,items:d.items.map(i=>({q:i.q,r:+i.r||0})),pay:[]}),d.gst)}</div></div>
 <div class="row"><button onclick="saveDoc()">Save ${inv?"invoice":"quotation"}</button><button class="alt" onclick="go(${d.id?"'doc',"+d.id:"'"+(inv?"inv":"qtn")+"'"})">Cancel</button></div>`}
 function saveDoc(){sync();const d=V.dr;const items=d.items.filter(i=>i.d.trim()||i.r!=="").map(i=>({c:i.c,d:i.d.trim(),q:i.q,r:+i.r}));
 if(!items.length||items.some(i=>!i.d||!(i.q>0)||!(i.r>=0)))return msg("Every charge needs a description, a quantity above 0 and a rate.",1);
 if(d.dv<0||(d.dt==="pct"&&d.dv>100)||d.gst<0||d.gst>40)return msg("Check the discount (max 100%) and GST % (0 to 40).",1);
-if(d.due<d.date)return msg("The due date cannot be before the date.",1);
+if(d.due<d.date)return msg("The due date cannot be before the date.",1);if(!STATES[d.pos])return msg("Choose the place of supply.",1);
 const nd={...d,items,pay:d.pay||[]};if(d.type==="INV"&&calc(nd).tot<=0)return msg("Invoice total must be above zero.",1);
 if(d.id){const o=D.docs.find(x=>x.id==d.id);
 if(o.type==="INV"&&o.pay.length)return msg("This invoice has payments, so it is locked.",1);
@@ -142,11 +169,11 @@ Object.assign(o,nd)}else{nd.id=Date.now();nd.no=nextNo(d.type);nd.mv=d.type==="I
 if(save()){V.v="doc";V.id=d.id;V.dr=null;msg("Saved "+(D.docs.find(x=>x.id==d.id).no)+".")}}
 function setQ(id,s){const d=D.docs.find(x=>x.id==id);if(d.st==="converted")return;d.st=s;save();render()}
 function convert(id){const q=D.docs.find(x=>x.id==id);if(q.st!=="accepted")return msg("Only an accepted quotation can be converted.",1);
-const n={id:Date.now(),type:"INV",no:nextNo("INV"),cid:q.cid,date:today(),due:addDays(today(),CO.dueDays),from:q.from,to:q.to,items:q.items,dt:q.dt,dv:q.dv,gst:q.gst,notes:q.notes,pay:[],mv:"booked",qno:q.no};
+const n={id:Date.now(),type:"INV",no:nextNo("INV"),cid:q.cid,date:today(),due:addDays(today(),CO.dueDays),from:q.from,to:q.to,items:q.items,dt:q.dt,dv:q.dv,gst:q.gst,pos:q.pos,notes:q.notes,pay:[],mv:"booked",qno:q.no};
 D.docs.push(n);q.st="converted";q.inv=n.id;if(save()){V.id=n.id;msg("Invoice "+n.no+" created.")}}
 function sheet(d,rc){const c=cust(d.cid),t=calc(d);
 const hd=`<div class="sheet"><div class="sh"><img src="${D.logo||DEF_LOGO}" alt="logo" onerror="this.outerHTML='<div class=lf>${CO.name}</div>'"><div><b class="co">${CO.name}</b><br><small>${CO.addr}<br>Phone: ${CO.ph}<br>${CO.email}<br><b>GSTIN: ${CO.gst}</b></small></div></div>`;
-const cu=`<p><small>${rc?"Received from":"Billed to"}</small><br><b>${esc(c.name)}</b><br>${esc(c.phone)}</p>`;
+const cu=`<p><small>${rc?"Received from":"Billed to"}${c.t==="b2b"?" (B2B)":""}</small><br><b>${esc(c.name)}</b><br>${esc(c.phone)}${c.t==="b2b"?"<br>GSTIN: <b>"+esc(c.g)+"</b>":""}${rc?"":"<br>Place of supply: "+(STATES[d.pos||CO.sc]||"")+" ("+(d.pos||CO.sc)+")"}</p>`;
 if(rc)return hd+`<div class="ttl"><span>PAYMENT RECEIPT</span><span>${rc.no}</span></div>${cu}<p>Date: ${fd(rc.d)} · Against invoice ${d.no}</p>
 <table><tr><td>Amount received</td><td class="n"><b>${inr(rc.a)}</b></td></tr><tr><td>Mode</td><td class="n">${lab(rc.m)}</td></tr><tr><td>Reference</td><td class="n">${esc(rc.ref)||"-"}</td></tr><tr><td>Balance after this payment</td><td class="n">${inr(rc.bal)}</td></tr></table>
 <p style="text-align:right;margin-top:24px"><small>For ${CO.name}<br>Authorised signatory</small></p></div>`;
@@ -154,7 +181,7 @@ return hd+`<div class="ttl"><span>${d.type==="INV"?(+d.gst?"TAX INVOICE":"BILL O
 ${d.from||d.to?`<p><small>Moving from ${esc(d.from)||"-"} to ${esc(d.to)||"-"}</small></p>`:""}<div class="ov"><table><tr><th>Description</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr>
 ${d.items.map(i=>`<tr><td><small>${lab(i.c)}</small><br>${esc(i.d)}</td><td class="n">${i.q}</td><td class="n">${inr(i.r)}</td><td class="n">${inr(r2(i.q*i.r))}</td></tr>`).join("")}</table></div>
 <table style="margin-top:8px"><tr><td>Subtotal</td><td class="n">${inr(t.sub)}</td></tr>${t.ds?`<tr><td>Discount</td><td class="n">- ${inr(t.ds)}</td></tr><tr><td>Taxable amount</td><td class="n">${inr(t.tx)}</td></tr>`:""}
-${+d.gst?`<tr><td>CGST @ ${d.gst/2}%</td><td class="n">${inr(t.c)}</td></tr><tr><td>SGST @ ${d.gst/2}%</td><td class="n">${inr(t.s)}</td></tr>`:`<tr><td>GST</td><td class="n">Exempt</td></tr>`}<tr class="gt"><td>Grand total</td><td class="n">${inr(t.tot)}</td></tr>
+${+d.gst?t.inter?`<tr><td>IGST @ ${d.gst}%</td><td class="n">${inr(t.i)}</td></tr>`:`<tr><td>CGST @ ${d.gst/2}%</td><td class="n">${inr(t.c)}</td></tr><tr><td>SGST @ ${d.gst/2}%</td><td class="n">${inr(t.s)}</td></tr>`:`<tr><td>GST</td><td class="n">Exempt</td></tr>`}<tr class="gt"><td>Grand total</td><td class="n">${inr(t.tot)}</td></tr>
 ${d.type==="INV"?`<tr><td>Paid</td><td class="n">${inr(t.paid)}</td></tr><tr class="gt"><td>Balance due</td><td class="n">${inr(t.bal)}</td></tr>`:""}</table>
 ${+d.gst?"":`<p><small>Supply is exempt from GST. No tax is charged on this ${d.type==="INV"?"bill of supply":"quotation"}.</small></p>`}${d.notes?`<p><small>${esc(d.notes)}</small></p>`:""}<p style="text-align:center"><small>${CO.name} · ${CO.addr} · ${CO.ph} · GSTIN ${CO.gst}</small></p></div>`}
 function docView(){const d=D.docs.find(x=>x.id==V.id);if(!d)return go("home"),"";const t=calc(d),inv=d.type==="INV",c=cust(d.cid);
@@ -193,17 +220,18 @@ p.setFont("helvetica","normal").setFontSize(8.5).setTextColor(90,102,112);
 [CO.addr,"Phone: "+CO.ph,"Email: "+CO.email,"GSTIN: "+CO.gst].forEach((l,i)=>p.text(l,x0,y+11.5+i*4.2));
 p.setDrawColor(...B).setLineWidth(.7).line(M,y+28,W-M,y+28);y+=33;
 p.setFillColor(...B).rect(M,y,W-2*M,8,"F");p.setTextColor(255,255,255).setFont("helvetica","bold").setFontSize(11).text(title,M+3,y+5.5).text(no,W-M-3,y+5.5,{align:"right"});y+=14;
-p.setTextColor(28,38,48).setFontSize(8).setFont("helvetica","normal").text(rc?"Received from":"Billed to",M,y);
-p.setFont("helvetica","bold").setFontSize(10.5).text(c.name,M,y+5);p.setFont("helvetica","normal").setFontSize(9).text("Phone: "+c.phone,M,y+10);
+p.setTextColor(28,38,48).setFontSize(8).setFont("helvetica","normal").text((rc?"Received from":"Billed to")+(c.t==="b2b"?" (B2B)":""),M,y);
+p.setFont("helvetica","bold").setFontSize(10.5).text(c.name,M,y+5);const L=["Phone: "+c.phone];if(c.t==="b2b")L.push("GSTIN: "+c.g);if(!rc)L.push("Place of supply: "+(STATES[d.pos||CO.sc]||"")+" ("+(d.pos||CO.sc)+")");
+p.setFont("helvetica","normal").setFontSize(9);L.forEach((l,i)=>p.text(l,M,y+10+i*4.5));
 const mt=[["Date",fd(rc?rc.d:d.date)]];if(rc)mt.push(["Against invoice",d.no]);else{mt.push([d.type==="INV"?"Due date":"Valid until",fd(d.due)]);if(d.qno)mt.push(["Quotation",d.qno])}
-mt.forEach((m,i)=>{p.setTextColor(90,102,112).text(m[0],120,y+i*5);p.setTextColor(28,38,48).setFont("helvetica","bold").text(m[1],W-M,y+i*5,{align:"right"}).setFont("helvetica","normal")});y+=17;
+mt.forEach((m,i)=>{p.setTextColor(90,102,112).text(m[0],120,y+i*5);p.setTextColor(28,38,48).setFont("helvetica","bold").text(m[1],W-M,y+i*5,{align:"right"}).setFont("helvetica","normal")});y+=Math.max(17,12+L.length*4.5);
 const head={fillColor:B,textColor:255},right={halign:"right"};
 if(rc){p.autoTable({startY:y,theme:"grid",body:[["Amount received",R(rc.a)],["Payment mode",lab(rc.m)],["Reference",rc.ref||"-"],["Invoice total",R(t.tot)],["Balance after this payment",R(rc.bal)]],styles:{fontSize:10},columnStyles:{1:right},margin:{left:M,right:M}});y=p.lastAutoTable.finalY+8}
 else{if(d.from||d.to){p.setFontSize(9).text("Moving from: "+(d.from||"-")+"   to: "+(d.to||"-"),M,y,{maxWidth:W-2*M});y+=7}
 p.autoTable({startY:y,head:[["#","Description","Qty","Rate","Amount"]],headStyles:head,styles:{fontSize:9},margin:{left:M,right:M},
 body:d.items.map((i,n)=>[n+1,lab(i.c)+": "+i.d,i.q,R(i.r),R(r2(i.q*i.r))]),didParseCell:h=>{if(h.section==="head"&&h.column.index>1)h.cell.styles.halign="right"},columnStyles:{0:{cellWidth:10},2:{halign:"right",cellWidth:16},3:right,4:right}});
 const rows=[["Subtotal",R(t.sub)]];if(t.ds)rows.push(["Discount","- "+R(t.ds)],["Taxable amount",R(t.tx)]);
-if(ex)rows.push(["GST","Exempt"]);else rows.push(["CGST @ "+d.gst/2+"%",R(t.c)],["SGST @ "+d.gst/2+"%",R(t.s)]);
+if(ex)rows.push(["GST","Exempt"]);else if(t.inter)rows.push(["IGST @ "+d.gst+"%",R(t.i)]);else rows.push(["CGST @ "+d.gst/2+"%",R(t.c)],["SGST @ "+d.gst/2+"%",R(t.s)]);
 rows.push(["Grand total",R(t.tot)]);if(d.type==="INV")rows.push(["Paid",R(t.paid)],["Balance due",R(t.bal)]);
 p.autoTable({startY:p.lastAutoTable.finalY+3,theme:"plain",body:rows,styles:{fontSize:9.5,halign:"right"},margin:{left:100,right:M},
 didParseCell:h=>{if(/^(Grand total|Balance due)/.test(h.row.raw[0])){h.cell.styles.fontStyle="bold";h.cell.styles.fillColor=[238,243,249]}}});y=p.lastAutoTable.finalY+6;
@@ -220,9 +248,137 @@ async function pdfShare(id,pid){const f=pdfFor(id,pid);if(!f)return;const file=n
 if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:f.n,text:CO.name})}catch(e){}}
 else{f.p.save(f.n);msg("This browser cannot share files directly, so the PDF was downloaded. Attach it in WhatsApp.")}}
 
+/* ---------- reports & GST returns ---------- */
+const DSAC={packing:"9967",loading:"9967",transport:"9965",unloading:"9967",unpacking:"9967",insurance:"9971",storage:"9967",other:"9967"};
+const sacOf=c=>(D.sac&&D.sac[c])||DSAC[c];
+const SDESC={"9965":"Goods transport services","9967":"Supporting services in transport (packing, loading, unloading, storage)","9971":"Insurance services"};
+const sum=(a,f)=>r2(a.reduce((x,y)=>x+f(y),0));
+const dmy=d=>d.slice(8,10)+"-"+d.slice(5,7)+"-"+d.slice(0,4);
+const invs=(a,b)=>D.docs.filter(d=>d.type==="INV"&&d.date>=a&&d.date<=b).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0);
+const gid=d=>cust(d.cid).g||"";
+function alloc(tot,w){const S=w.reduce((a,b)=>a+b,0);if(!S)return w.map(()=>0);let u=0;return w.map((x,i)=>{if(i===w.length-1)return r2(tot-u);const v=r2(tot*x/S);u+=v;return v})}
+function itemAlloc(d,t){t=t||calc(d);const am=d.items.map(i=>r2(i.q*i.r)),sh=alloc(t.ds,am),tx=am.map((a,i)=>r2(a-sh[i])),I=alloc(t.i,tx),C=alloc(t.c,tx),S=alloc(t.s,tx);
+return d.items.map((it,k)=>({cat:it.c,sac:sacOf(it.c),tx:tx[k],i:I[k],c:C[k],s:S[k],val:r2(tx[k]+I[k]+C[k]+S[k])}))}
+const REPS=[["sales","Sales register","Invoice-wise sales with CGST, SGST and IGST"],["out","Outstanding and ageing","Who owes what, by days overdue"],["coll","Collection report","Payments received by date and mode"],
+["cust","Customer-wise summary","Billed, received and due per customer"],["svc","Service-wise revenue","Packing, loading, transport and more"],["route","Route-wise report","Most used routes and revenue"],
+["moves","Moves status report","Every move with status and dues"],["qconv","Quotation conversion","Sent, accepted, converted, rejected"]];
+const RB={};
+RB.sales=(a,b)=>{const R=invs(a,b).map(d=>{const t=calc(d);return[fd(d.date),d.no,cust(d.cid).name,gid(d)||"Unregistered",STATES[d.pos||CO.sc]||"",t.tx,t.c,t.s,t.i,t.tot,t.paid,t.bal]});
+return[{head:["Date","Invoice","Customer","GSTIN","Place of supply","Taxable","CGST","SGST","IGST","Total","Paid","Balance"],rows:R,foot:["","","","","Total",...[5,6,7,8,9,10,11].map(i=>sum(R,r=>r[i]))]}]};
+RB.out=()=>{const t0=new Date(today());const L=D.docs.filter(d=>d.type==="INV"&&calc(d).bal>0).map(d=>({d,t:calc(d),n:Math.max(0,Math.round((t0-new Date(d.due))/864e5))})).sort((x,y)=>y.n-x.n);
+const k=n=>n<=0?0:n<=30?1:n<=60?2:n<=90?3:4;const R=L.map(x=>[cust(x.d.cid).name,x.d.no,fd(x.d.due),String(x.n),...[0,1,2,3,4].map(j=>k(x.n)===j?x.t.bal:0)]);
+return[{head:["Customer","Invoice","Due date","Days overdue","Not due","1-30 days","31-60 days","61-90 days","Over 90 days"],rows:R,foot:["","","","Total",...[4,5,6,7,8].map(i=>sum(R,r=>r[i]))]}]};
+RB.coll=(a,b)=>{const R=[];D.docs.filter(d=>d.type==="INV").forEach(d=>d.pay.forEach(p=>{if(p.d>=a&&p.d<=b)R.push([p.d,fd(p.d),p.no,d.no,cust(d.cid).name,lab(p.m),p.ref||"-",p.a])}));R.sort((x,y)=>x[0]<y[0]?-1:1);
+const rows=R.map(r=>r.slice(1)),m={};R.forEach(r=>m[r[5]]=(m[r[5]]||0)+r[7]);
+return[{head:["Date","Receipt","Invoice","Customer","Mode","Reference","Amount"],rows,foot:["","","","","","Total",sum(rows,r=>r[6])]},{title:"By payment mode",head:["Mode","Amount"],rows:Object.entries(m).map(([k,v])=>[k,r2(v)])}]};
+RB.cust=(a,b)=>{const m={};D.docs.filter(d=>d.type==="INV").forEach(d=>{const c=m[d.cid]=m[d.cid]||{n:cust(d.cid).name,g:gid(d),b:0,r:0,o:0,k:0},t=calc(d);if(d.date>=a&&d.date<=b){c.b+=t.tot;c.k++}d.pay.forEach(p=>{if(p.d>=a&&p.d<=b)c.r+=p.a});c.o+=t.bal});
+const R=Object.values(m).sort((x,y)=>y.b-x.b).map(c=>[c.n,c.g||"Unregistered",String(c.k),r2(c.b),r2(c.r),r2(c.o)]);
+return[{head:["Customer","GSTIN","Invoices","Billed (period)","Received (period)","Outstanding (now)"],rows:R,foot:["Total","","",sum(R,r=>r[3]),sum(R,r=>r[4]),sum(R,r=>r[5])]}]};
+RB.svc=(a,b)=>{const m={};invs(a,b).forEach(d=>itemAlloc(d).forEach(i=>m[i.cat]=(m[i.cat]||0)+i.tx));const tot=r2(Object.values(m).reduce((x,y)=>x+y,0));
+const R=Object.entries(m).sort((x,y)=>y[1]-x[1]).map(([k,v])=>[lab(k),sacOf(k),r2(v),tot?r2(v/tot*100):0]);
+return[{head:["Service","SAC","Taxable value","Share %"],rows:R,foot:["Total","",sum(R,r=>r[2]),tot?100:0]}]};
+RB.route=(a,b)=>{const m={};invs(a,b).forEach(d=>{const k=(d.from||"-").trim()+" > "+(d.to||"-").trim(),x=m[k]=m[k]||{n:0,v:0};x.n++;x.v+=calc(d).tot});
+const R=Object.entries(m).sort((x,y)=>y[1].v-x[1].v).map(([k,x])=>[k,String(x.n),r2(x.v),r2(x.v/x.n)]);
+return[{head:["Route (from > to)","Moves","Billed","Average per move"],rows:R,foot:["Total",String(R.reduce((q,r)=>q+ +r[1],0)),sum(R,r=>r[2]),""]}]};
+RB.moves=(a,b)=>{const R=invs(a,b).map(d=>{const t=calc(d);return[d.no,cust(d.cid).name,d.from||"-",d.to||"-",lab(d.mv||"booked"),t.tot,t.bal]});
+return[{head:["Invoice","Customer","From","To","Move status","Total","Balance"],rows:R,foot:["","","","","Total",sum(R,r=>r[5]),sum(R,r=>r[6])]}]};
+RB.qconv=(a,b)=>{const Q=D.docs.filter(d=>d.type==="QTN"&&d.date>=a&&d.date<=b),m={};Q.forEach(q=>{const x=m[q.st]=m[q.st]||{n:0,v:0};x.n++;x.v+=calc(q).tot});
+const R=["draft","sent","accepted","rejected","converted"].map(k=>[lab(k),String((m[k]||{n:0}).n),r2((m[k]||{v:0}).v)]);
+return[{head:["Status","Quotations","Value"],rows:R,foot:["Total",String(Q.length),sum(R,r=>r[2])]},{head:["Measure","Value"],rows:[["Conversion rate (converted / all quotations)",(Q.length?Math.round((m.converted||{n:0}).n/Q.length*100):0)+"%"]]}]};
+const cf=v=>typeof v==="number"?v.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}):esc(v);
+const secHTML=x=>(x.title?`<h3>${esc(x.title)}</h3>`:"")+`<div class="card ov"><table class="rt"><thead><tr>${x.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td class="${typeof c==="number"?"n":""}">${cf(c)}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${x.head.length}" class="muted">No records for this period.</td></tr>`}</tbody>${x.foot?`<tfoot><tr>${x.foot.map(c=>`<td class="${typeof c==="number"?"n":""}">${cf(c)}</td>`).join("")}</tr></tfoot>`:""}</table></div>`;
+const csvq=v=>{v=String(v==null?"":v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function csvDl(name,secs){let o="";secs.forEach(x=>{if(x.title)o+=csvq(x.title)+"\n";o+=x.head.map(csvq).join(",")+"\n";x.rows.forEach(r=>o+=r.map(csvq).join(",")+"\n");if(x.foot)o+=x.foot.map(csvq).join(",")+"\n";o+="\n"});dl(name,"\ufeff"+o,"text/csv")}
+function secPdf(name,title,sub,secs){const p=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"landscape"}),B=[31,95,168];
+p.setFont("helvetica","bold").setFontSize(13).setTextColor(...B).text(CO.name,10,12);p.setFont("helvetica","normal").setFontSize(8.5).setTextColor(90,102,112).text("GSTIN: "+CO.gst+"  |  "+CO.addr+"  |  "+CO.ph,10,17);
+p.setFont("helvetica","bold").setFontSize(12).setTextColor(28,38,48).text(title,10,25);p.setFont("helvetica","normal").setFontSize(9).text(sub,10,30);let y=38;
+const cell=c=>typeof c==="number"?{content:cf(c),styles:{halign:"right"}}:String(c);
+secs.forEach(x=>{if(x.title){if(y>185){p.addPage();y=14}p.setFont("helvetica","bold").setFontSize(10).setTextColor(28,38,48).text(x.title,10,y);y+=2}
+p.autoTable({startY:y,head:[x.head],body:x.rows.map(r=>r.map(cell)),foot:x.foot?[x.foot.map(cell)]:undefined,styles:{fontSize:7.5,cellPadding:1.5},headStyles:{fillColor:B},footStyles:{fillColor:[238,243,249],textColor:[28,38,48]},margin:{left:10,right:10}});y=p.lastAutoTable.finalY+7});
+const n=p.getNumberOfPages();for(let i=1;i<=n;i++){p.setPage(i);p.setFontSize(7.5).setTextColor(90,102,112).text("Generated by Safe Logistics billing app - page "+i+" of "+n,148,205,{align:"center"})}p.save(name)}
+const rng2=()=>[V.from||today().slice(0,8)+"01",V.to||today()];
+function repList(){const[a,b]=rng2();return `<h2>Reports</h2><div class="card"><div class="g2"><div><label>From</label><input type="date" id="f_s" value="${a}" onchange="rng()"></div><div><label>To</label><input type="date" id="f_e" value="${b}" onchange="rng()"></div></div></div>
+<h3>Business reports</h3><div class="card">${REPS.map(r=>`<div class="li" onclick="V.rid='${r[0]}';go('rv')"><div><b>${r[1]}</b><br><small>${r[2]}</small></div><span class="muted">›</span></div>`).join("")}</div>
+<h3>GST returns</h3><div class="card"><div class="li" onclick="go('g1')"><div><b>GSTR-1</b><br><small>Outward supplies: B2B, B2C, nil/exempt, HSN/SAC, documents</small></div><span class="muted">›</span></div>
+<div class="li" onclick="go('g3')"><div><b>GSTR-3B</b><br><small>Monthly summary return and tax payment</small></div><span class="muted">›</span></div></div>`}
+function repView(){const r=REPS.find(x=>x[0]===V.rid)||REPS[0],[a,b]=rng2(),sec=RB[r[0]](a,b);
+return `<div class="row between"><h2>${r[1]}</h2><button class="alt" onclick="go('rep')">Back</button></div><p class="muted">${r[0]==="out"?"As on "+fd(today()):"Period: "+fd(a)+" to "+fd(b)}</p>
+<div class="row" style="margin-bottom:10px"><button onclick="repCsv()">Download CSV</button><button class="alt" onclick="repPdf()">Download PDF</button></div>${sec.map(secHTML).join("")}`}
+function repCsv(){const r=REPS.find(x=>x[0]===V.rid),[a,b]=rng2();csvDl(r[0]+"-"+a+"-to-"+b+".csv",RB[r[0]](a,b))}
+function repPdf(){const r=REPS.find(x=>x[0]===V.rid),[a,b]=rng2();try{secPdf(r[0]+"-"+a+"-to-"+b+".pdf",r[1],r[0]==="out"?"As on "+fd(today()):"Period: "+fd(a)+" to "+fd(b),RB[r[0]](a,b))}catch(e){msg("Could not make the PDF. Open the app once with internet so it loads fully, then try again.",1)}}
+/* --- GSTR-1 data --- */
+function g1(m){const L=D.docs.filter(d=>d.type==="INV"&&d.date.slice(0,7)===m).sort((x,y)=>x.no<y.no?-1:1),b2b=[],b2cl=[],cs={},nil={},hsn={};
+["Inter-State supplies to registered persons","Intra-State supplies to registered persons","Inter-State supplies to unregistered persons","Intra-State supplies to unregistered persons"].forEach(k=>nil[k]=0);
+L.forEach(d=>{const c=cust(d.cid),t=calc(d),pos=d.pos||CO.sc,rate=+d.gst,reg=c.t==="b2b";
+itemAlloc(d,t).forEach(i=>{const k=i.sac+"|"+rate,h=hsn[k]=hsn[k]||{sac:i.sac,rate,v:0,tx:0,i:0,c:0,s:0};h.v+=i.val;h.tx+=i.tx;h.i+=i.i;h.c+=i.c;h.s+=i.s});
+if(!rate){nil[(t.inter?"Inter":"Intra")+"-State supplies to "+(reg?"registered":"unregistered")+" persons"]+=t.tot;return}
+const row={d,c,t,pos,rate};
+if(reg)b2b.push(row);else if(t.inter&&t.tot>250000)b2cl.push(row);
+else{const k=pos+"|"+rate+"|"+t.inter,x=cs[k]=cs[k]||{pos,rate,inter:t.inter,tx:0,i:0,c:0,s:0};x.tx+=t.tx;x.i+=t.i;x.c+=t.c;x.s+=t.s}});
+return{L,b2b,b2cl,cs:Object.values(cs),nil,hsn:Object.values(hsn)}}
+function g1secs(m){const g=g1(m),sr=(tb,ds,n,x,i,c,s)=>[tb,ds,String(n),r2(x),r2(i),r2(c),r2(s),r2(i+c+s)],q=(a,f)=>sum(a,f),nilT=r2(Object.values(g.nil).reduce((a,b)=>a+b,0));
+const sm=[sr("4A, 4B, 6B, 6C","B2B supplies to registered persons",g.b2b.length,q(g.b2b,x=>x.t.tx),q(g.b2b,x=>x.t.i),q(g.b2b,x=>x.t.c),q(g.b2b,x=>x.t.s)),
+sr("5","B2C (Large): inter-state invoices above Rs. 2,50,000",g.b2cl.length,q(g.b2cl,x=>x.t.tx),q(g.b2cl,x=>x.t.i),0,0),
+sr("7","B2C (Others)",g.cs.length,q(g.cs,x=>x.tx),q(g.cs,x=>x.i),q(g.cs,x=>x.c),q(g.cs,x=>x.s)),
+sr("8","Nil rated, exempted and non-GST supplies",nilT?1:0,nilT,0,0,0)];
+const tot=["","Total of tables 4 to 8","",...[3,4,5,6,7].map(i=>sum(sm,r=>r[i]))];
+const f=m.slice(5,7)+"/"+m.slice(0,4);
+return[{title:"GSTR-1 summary for "+f,head:["Table","Description","No. of records","Taxable value","Integrated tax","Central tax","State/UT tax","Total tax"],rows:sm,foot:tot},
+{title:"4A, 4B, 6B, 6C - B2B invoices",head:["GSTIN of recipient","Receiver name","Invoice no.","Invoice date","Invoice value","Place of supply","Reverse charge","Invoice type","Rate %","Taxable value","Integrated tax","Central tax","State/UT tax","Cess"],
+rows:g.b2b.map(x=>[x.c.g,x.c.name,x.d.no,dmy(x.d.date),x.t.tot,(STATES[x.pos]||"")+" ("+x.pos+")","N","Regular",x.rate,x.t.tx,x.t.i,x.t.c,x.t.s,0])},
+{title:"5 - B2C (Large) invoices",head:["Invoice no.","Invoice date","Invoice value","Place of supply","Rate %","Taxable value","Integrated tax","Cess"],rows:g.b2cl.map(x=>[x.d.no,dmy(x.d.date),x.t.tot,(STATES[x.pos]||"")+" ("+x.pos+")",x.rate,x.t.tx,x.t.i,0])},
+{title:"7 - B2C (Others), state-wise and rate-wise",head:["Type","Place of supply","Rate %","Taxable value","Integrated tax","Central tax","State/UT tax","Cess"],rows:g.cs.map(x=>["OE",(STATES[x.pos]||"")+" ("+x.pos+")"+(x.inter?" Inter-State":" Intra-State"),x.rate,r2(x.tx),r2(x.i),r2(x.c),r2(x.s),0])},
+{title:"8 - Nil rated, exempted and non-GST supplies",head:["Description","Nil rated supplies","Exempted (other than nil rated / non-GST)","Non-GST supplies"],rows:Object.entries(g.nil).map(([k,v])=>[k,0,r2(v),0])},
+{title:"12 - HSN / SAC wise summary of outward supplies",head:["HSN/SAC","Description","UQC","Total quantity","Total value","Rate %","Taxable value","Integrated tax","Central tax","State/UT tax","Cess"],
+rows:g.hsn.map(h=>[h.sac,SDESC[h.sac]||"Services","NA",0,r2(h.v),h.rate,r2(h.tx),r2(h.i),r2(h.c),r2(h.s),0])},
+{title:"13 - Documents issued during the period",head:["Nature of document","Sr. no. from","Sr. no. to","Total number","Cancelled","Net issued"],
+rows:[["Invoices for outward supply",g.L.length?g.L[0].no:"-",g.L.length?g.L[g.L.length-1].no:"-",String(g.L.length),"0",String(g.L.length)]]}]}
+function g1json(m){const g=g1(m),by=(a,k)=>{const o={};a.forEach(x=>(o[k(x)]=o[k(x)]||[]).push(x));return o};
+const it=(x,ex)=>({num:1,itm_det:Object.assign({rt:x.rate,txval:x.t.tx,iamt:x.t.i},x.t.inter?{}:{camt:x.t.c,samt:x.t.s},{csamt:0})});
+const j={gstin:CO.gst,fp:m.slice(5,7)+m.slice(0,4),version:"GST3.1.6",hash:"hash",gt:0,cur_gt:0,
+b2b:Object.entries(by(g.b2b,x=>x.c.g)).map(([ctin,a])=>({ctin,inv:a.map(x=>({inum:x.d.no,idt:dmy(x.d.date),val:x.t.tot,pos:x.pos,rchrg:"N",inv_typ:"R",itms:[it(x)]}))})),
+b2cl:Object.entries(by(g.b2cl,x=>x.pos)).map(([pos,a])=>({pos,inv:a.map(x=>({inum:x.d.no,idt:dmy(x.d.date),val:x.t.tot,itms:[{num:1,itm_det:{rt:x.rate,txval:x.t.tx,iamt:x.t.i,csamt:0}}]}))})),
+b2cs:g.cs.map(x=>Object.assign({sply_ty:x.inter?"INTER":"INTRA",rt:x.rate,typ:"OE",pos:x.pos,txval:r2(x.tx)},x.inter?{iamt:r2(x.i)}:{camt:r2(x.c),samt:r2(x.s)},{csamt:0})),
+nil:{inv:Object.entries(g.nil).map(([k,v])=>({sply_ty:(/^Inter/.test(k)?"INTR":"INTRA")+(/unreg/.test(k)?"B2C":"B2B"),expt_amt:r2(v),nil_amt:0,ngsup_amt:0}))},
+hsn:{data:g.hsn.map((h,n)=>({num:n+1,hsn_sc:h.sac,desc:SDESC[h.sac]||"Services",uqc:"NA",qty:0,val:r2(h.v),txval:r2(h.tx),iamt:r2(h.i),camt:r2(h.c),samt:r2(h.s),csamt:0,rt:h.rate}))},
+doc_issue:{doc_det:[{doc_num:1,doc_typ:"Invoices for outward supply",docs:g.L.length?[{num:1,from:g.L[0].no,to:g.L[g.L.length-1].no,totnum:g.L.length,cancel:0,net_issue:g.L.length}]:[]}]}};
+["b2b","b2cl","b2cs"].forEach(k=>{if(!j[k].length)delete j[k]});return j}
+/* --- GSTR-3B data --- */
+function g3(m){const g=g1(m),tl=g.L.filter(d=>+d.gst).map(d=>calc(d)),tx=sum(tl,t=>t.tx),I=sum(tl,t=>t.i),C=sum(tl,t=>t.c),S=sum(tl,t=>t.s),ex=r2(Object.values(g.nil).reduce((a,b)=>a+b,0)),un={};
+g.L.forEach(d=>{const t=calc(d);if(+d.gst&&t.inter&&cust(d.cid).t!=="b2b"){const x=un[d.pos]=un[d.pos]||{tx:0,i:0};x.tx+=t.tx;x.i+=t.i}});
+const itc=(D.itc&&D.itc[m])||{i:0,c:0,s:0},li={i:I,c:C,s:S},cr={i:+itc.i||0,c:+itc.c||0,s:+itc.s||0},u={i:{i:0,c:0,s:0},c:{i:0,c:0,s:0},s:{i:0,c:0,s:0}};
+const use=(a,b)=>{const x=Math.min(cr[a],li[b]);cr[a]=r2(cr[a]-x);li[b]=r2(li[b]-x);u[a][b]=r2(u[a][b]+x)};
+use("i","i");use("i","c");use("i","s");use("c","c");use("c","i");use("s","s");use("s","i");
+return{tx,I,C,S,ex,un,itc,u,cash:li}}
+function g3secs(m){const g=g3(m),itc=g.itc;
+return[{title:"3.1 Details of outward supplies and inward supplies liable to reverse charge",head:["Nature of supplies","Total taxable value","Integrated tax","Central tax","State/UT tax","Cess"],
+rows:[["(a) Outward taxable supplies (other than zero rated, nil rated and exempted)",g.tx,g.I,g.C,g.S,0],["(b) Outward taxable supplies (zero rated)",0,0,0,0,0],["(c) Other outward supplies (nil rated, exempted)",g.ex,0,0,0,0],["(d) Inward supplies (liable to reverse charge)",0,0,0,0,0],["(e) Non-GST outward supplies",0,0,0,0,0]]},
+{title:"3.2 Inter-State supplies made to unregistered persons",head:["Place of supply (State/UT)","Total taxable value","Amount of integrated tax"],rows:Object.entries(g.un).map(([k,x])=>[(STATES[k]||"")+" ("+k+")",r2(x.tx),r2(x.i)])},
+{title:"4 Eligible ITC (entered by you)",head:["Details","Integrated tax","Central tax","State/UT tax","Cess"],rows:[["(A)(5) All other ITC",r2(+itc.i||0),r2(+itc.c||0),r2(+itc.s||0),0],["(C) Net ITC available (A) - (B)",r2(+itc.i||0),r2(+itc.c||0),r2(+itc.s||0),0]]},
+{title:"6.1 Payment of tax",head:["Description","Tax payable","Paid through ITC: Integrated tax","Paid through ITC: Central tax","Paid through ITC: State/UT tax","Tax paid in cash"],
+rows:[["Integrated tax",g.I,g.u.i.i,g.u.c.i,g.u.s.i,g.cash.i],["Central tax",g.C,g.u.i.c,g.u.c.c,0,g.cash.c],["State/UT tax",g.S,g.u.i.s,0,g.u.s.s,g.cash.s],["Cess",0,0,0,0,0]]}]}
+function g3json(m){const g=g3(m),itc=g.itc,z={iamt:0,camt:0,samt:0,csamt:0},o={iamt:r2(+itc.i||0),camt:r2(+itc.c||0),samt:r2(+itc.s||0),csamt:0};
+return{gstin:CO.gst,ret_period:m.slice(5,7)+m.slice(0,4),sup_details:{osup_det:{txval:g.tx,iamt:g.I,camt:g.C,samt:g.S,csamt:0},osup_zero:{txval:0,iamt:0,csamt:0},osup_nil_exmp:{txval:g.ex},isup_rev:Object.assign({txval:0},z),osup_nongst:{txval:0}},
+inter_sup:{unreg_details:Object.entries(g.un).map(([pos,x])=>({pos,txval:r2(x.tx),iamt:r2(x.i)})),comp_details:[],uin_details:[]},
+itc_elg:{itc_avl:[{ty:"IMPG",...z},{ty:"IMPS",...z},{ty:"ISRC",...z},{ty:"ISD",...z},{ty:"OTH",...o}],itc_rev:[{ty:"RUL",...z},{ty:"OTH",...z}],itc_net:o,itc_inelg:[{ty:"RUL",...z},{ty:"OTH",...z}]},
+inward_sup:{isup_details:[{ty:"GST",inter:0,intra:0},{ty:"NONGST",inter:0,intra:0}]},intr_ltfee:{intr_details:z}}}
+function gstView(k){const m=V.gm||today().slice(0,7),secs=k===1?g1secs(m):g3secs(m),ttl=k===1?"GSTR-1":"GSTR-3B";
+return `<div class="row between"><h2>${ttl}</h2><button class="alt" onclick="go('rep')">Back</button></div>
+${gstinErr(CO.gst)?`<div class="msg e">Your company GSTIN is not valid: ${gstinErr(CO.gst)}</div>`:""}
+<div class="card"><label>Return period (month)</label><input type="month" id="gm" value="${m}" onchange="V.gm=T('gm').value;render()"><p class="muted"><small>GSTIN ${CO.gst} · built from the invoices in this app (${ttl==="GSTR-1"?"invoice date":"invoice date"} in the selected month).</small></p>
+${k===3?`<b>Input tax credit (ITC) for this month</b><p class="muted"><small>This app does not record purchases. Enter the ITC you are eligible to claim (from GSTR-2B / purchase bills).</small></p><div class="g3" style="grid-template-columns:1fr 1fr 1fr"><div><label>IGST ITC</label><input id="itc_i" type="number" step="0.01" min="0" value="${(D.itc&&D.itc[m]||{}).i||0}" onchange="itcSave()"></div><div><label>CGST ITC</label><input id="itc_c" type="number" step="0.01" min="0" value="${(D.itc&&D.itc[m]||{}).c||0}" onchange="itcSave()"></div><div><label>SGST ITC</label><input id="itc_s" type="number" step="0.01" min="0" value="${(D.itc&&D.itc[m]||{}).s||0}" onchange="itcSave()"></div></div>`:""}</div>
+<div class="row" style="margin-bottom:10px"><button onclick="gstDl(${k},'json')">Download JSON</button><button class="alt" onclick="gstDl(${k},'csv')">Download CSV</button><button class="alt" onclick="gstDl(${k},'pdf')">Download PDF</button></div>
+${secs.map(secHTML).join("")}<div class="msg"><small>Check these figures with your CA before filing on gst.gov.in. The JSON follows the GST offline-tool layout as known at the time this app was written. Upload it to the portal or the offline tool to validate it first, because the portal can change its format.</small></div>`}
+function itcSave(){const m=V.gm||today().slice(0,7),v=x=>Math.max(0,r2(+T(x).value||0));D.itc=D.itc||{};D.itc[m]={i:v("itc_i"),c:v("itc_c"),s:v("itc_s")};if(save())render()}
+function gstDl(k,f){const m=V.gm||today().slice(0,7),n=(k===1?"GSTR1-":"GSTR3B-")+m.slice(5,7)+m.slice(0,4);
+try{if(f==="json")dl(n+".json",JSON.stringify(k===1?g1json(m):g3json(m),null,1),"application/json");else if(f==="csv")csvDl(n+".csv",k===1?g1secs(m):g3secs(m));
+else secPdf(n+".pdf",(k===1?"GSTR-1":"GSTR-3B")+" - "+m.slice(5,7)+"/"+m.slice(0,4),"GSTIN "+CO.gst,k===1?g1secs(m):g3secs(m))}catch(e){msg("Could not create the file. Open the app once with internet so it loads fully, then try again.",1)}}
+function saveSac(){const o={};for(const c of Object.keys(DSAC)){const v=T("sac_"+c).value.trim();if(!/^\d{4,8}$/.test(v))return msg("SAC code for "+lab(c)+" must be 4 to 8 digits.",1);o[c]=v}D.sac=o;if(save())msg("SAC codes saved.")}
+
 /* ---------- settings, backup ---------- */
 function sett(){const rs=V.rs;return `<h2>Settings</h2><div class="card"><b>Company logo</b><p class="muted">Shown on every quotation, invoice and receipt.</p><img src="${D.logo||DEF_LOGO}" alt="" style="height:80px;max-width:100%;object-fit:contain" onerror="this.style.display='none'">
 <input type="file" id="lg" accept="image/*" onchange="logo(this)" style="margin-top:8px"><button class="alt" style="margin-top:8px" onclick="D.logo='';save();icons();render()">Use default logo</button></div>
+<div class="card"><b>SAC codes for GST returns</b><p class="muted">Used in the HSN/SAC table of GSTR-1. These are common defaults. Confirm them with your CA and change if needed.</p><div class="g2">${Object.keys(DSAC).map(c=>`<div><label>${lab(c)}</label><input id="sac_${c}" inputmode="numeric" maxlength="8" value="${sacOf(c)}"></div>`).join("")}</div><button class="alt" style="margin-top:10px" onclick="saveSac()">Save SAC codes</button></div>
 <div class="card"><b>Backup</b><p class="muted">Your data lives only on this phone. Download a backup often and keep it in WhatsApp or Google Drive.</p><button onclick="backup()">Download backup</button>
 <label>Restore from a backup file</label><input type="file" id="rf" accept=".json" onchange="rfile(this)">
 ${rs?`<div class="msg e">Backup holds ${rs.cust.length} customers and ${rs.docs.length} documents. Restoring <b>replaces everything on this phone</b> (a safety copy downloads first). Type RESTORE to confirm.<input id="rt" style="margin:8px 0"><button class="wa" style="background:var(--bad);border-color:var(--bad)" onclick="restore()">Restore now</button></div>`:""}</div>
@@ -238,9 +394,9 @@ function offline(){const c=document.documentElement.cloneNode(true);c.querySelec
 
 /* ---------- shell ---------- */
 function render(){const m=V.msg?`<div class="msg ${V.err?"e":""}">${esc(V.msg)}</div>`:"";
-const body={home,cust:custs,cd:custDetail,qtn:()=>(V.tab="QTN",docs()),inv:()=>(V.tab="INV",docs()),doc:docView,edit:()=>V.dr?editor():docs(),rc:rcView,set:sett}[V.v]();
-T("app").innerHTML=m+body;const k={home:"home",cust:"cust",cd:"cust",qtn:"qtn",inv:"inv",doc:"inv",edit:"inv",rc:"inv",set:"set"}[V.v];
-T("nav").innerHTML=[["home","Home"],["cust","Customers"],["qtn","Quotes"],["inv","Invoices"],["set","Settings"]].map(([v,l])=>`<a class="${k===v?"on":""}" onclick="go('${v}')">${l}</a>`).join("")}
+const body={home,cust:custs,cd:custDetail,qtn:()=>(V.tab="QTN",docs()),inv:()=>(V.tab="INV",docs()),doc:docView,edit:()=>V.dr?editor():docs(),rc:rcView,set:sett,rep:repList,rv:repView,g1:()=>gstView(1),g3:()=>gstView(3)}[V.v]();
+T("app").innerHTML=m+body;const k={home:"home",cust:"cust",cd:"cust",qtn:"qtn",inv:"inv",doc:"inv",edit:"inv",rc:"inv",set:"set",rep:"rep",rv:"rep",g1:"rep",g3:"rep"}[V.v];
+T("nav").innerHTML=[["home","Home"],["cust","Customers"],["qtn","Quotes"],["inv","Invoices"],["rep","Reports"],["set","Settings"]].map(([v,l])=>`<a class="${k===v?"on":""}" onclick="go('${v}')">${l}</a>`).join("")}
 function icons(){if(!D.logo)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=192;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,192,192);
 const k=Math.min(154/im.width,154/im.height);x.drawImage(im,(192-im.width*k)/2,(192-im.height*k)/2,im.width*k,im.height*k);const u=c.toDataURL("image/png");
 document.querySelectorAll("link[rel=icon],link[rel=apple-touch-icon]").forEach(l=>l.href=u)};im.src=D.logo}
