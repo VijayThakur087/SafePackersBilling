@@ -36,6 +36,7 @@ nav a{flex:1;text-align:center;padding:10px 2px;font-size:.74rem;color:var(--mut
 @media print{nav,.noprint,.msg{display:none!important}body{background:#fff}.sheet{border:0}}
 </style></head><body><main id="app"></main>
 <nav id="nav"></nav>
+<script src="jspdf.umd.min.js"></script><script src="jspdf.plugin.autotable.min.js"></script>
 <script>
 /* ===== COMPANY DETAILS - edit here only ===== */
 const CO={name:"Safe Logistics Packers And Movers",gst:"19HPEPK69651Z3",email:"safelogisticspackersandmovers@gmail.com",
@@ -111,9 +112,9 @@ function editDoc(id){const d=D.docs.find(x=>x.id==id);V.v="edit";V.dr=JSON.parse
 function sync(){const d=V.dr;if(!d||!T("d_c"))return;d.cid=+T("d_c").value;d.date=T("d_d").value;d.due=T("d_u").value;d.from=T("d_f").value;d.to=T("d_t").value;
 d.dt=T("d_dt").value;d.dv=+T("d_dv").value||0;d.gst=+T("d_g").value||0;d.notes=T("d_n").value;
 d.items=[...document.querySelectorAll(".item")].map(e=>({c:e.querySelector("[data-k=c]").value,d:e.querySelector("[data-k=d]").value,q:+e.querySelector("[data-k=q]").value||0,r:e.querySelector("[data-k=r]").value}))}
-function live(){sync();const t=calc({...V.dr,items:V.dr.items.map(i=>({q:i.q,r:+i.r||0})),pay:[]});T("tt").innerHTML=tot(t)}
-const tot=t=>`<div class="row between"><span>Subtotal</span><span>${inr(t.sub)}</span></div><div class="row between"><span>Discount</span><span>- ${inr(t.ds)}</span></div>
-<div class="row between"><span>GST (after discount)</span><span>${inr(t.g)}</span></div><div class="row between"><b>Total</b><b>${inr(t.tot)}</b></div>`;
+function live(){sync();const t=calc({...V.dr,items:V.dr.items.map(i=>({q:i.q,r:+i.r||0})),pay:[]});T("tt").innerHTML=tot(t,V.dr.gst)}
+const tot=(t,gr)=>`<div class="row between"><span>Subtotal</span><span>${inr(t.sub)}</span></div><div class="row between"><span>Discount</span><span>- ${inr(t.ds)}</span></div>
+<div class="row between"><span>${+gr?"GST (after discount)":"GST"}</span><span>${+gr?inr(t.g):"Exempt"}</span></div><div class="row between"><b>Total</b><b>${inr(t.tot)}</b></div>`;
 function addRow(){sync();V.dr.items.push({c:"other",d:"",q:1,r:""});render()}
 function delRow(n){sync();V.dr.items.splice(n,1);if(!V.dr.items.length)V.dr.items.push({c:"other",d:"",q:1,r:""});render()}
 function editor(){const d=V.dr,inv=d.type==="INV";
@@ -126,7 +127,7 @@ return `<h2>${d.id?"Edit ":"New "}${inv?"invoice":"quotation"}</h2><div class="c
 <div class="g2"><div><label>Discount type</label><select id="d_dt" oninput="live()"><option value="amt" ${d.dt==="amt"?"selected":""}>Flat ₹</option><option value="pct" ${d.dt==="pct"?"selected":""}>Percent %</option></select></div>
 <div><label>Discount</label><input id="d_dv" type="number" step="any" inputmode="decimal" value="${d.dv}" oninput="live()"></div></div>
 <label>GST %</label><input id="d_g" type="number" step="any" inputmode="decimal" value="${d.gst}" oninput="live()"><label>Notes</label><textarea id="d_n" rows="2">${esc(d.notes)}</textarea>
-<div id="tt" style="margin-top:10px">${tot(calc({...d,items:d.items.map(i=>({q:i.q,r:+i.r||0})),pay:[]}))}</div></div>
+<div id="tt" style="margin-top:10px">${tot(calc({...d,items:d.items.map(i=>({q:i.q,r:+i.r||0})),pay:[]}),d.gst)}</div></div>
 <div class="row"><button onclick="saveDoc()">Save ${inv?"invoice":"quotation"}</button><button class="alt" onclick="go(${d.id?"'doc',"+d.id:"'"+(inv?"inv":"qtn")+"'"})">Cancel</button></div>`}
 function saveDoc(){sync();const d=V.dr;const items=d.items.filter(i=>i.d.trim()||i.r!=="").map(i=>({c:i.c,d:i.d.trim(),q:i.q,r:+i.r}));
 if(!items.length||items.some(i=>!i.d||!(i.q>0)||!(i.r>=0)))return msg("Every charge needs a description, a quantity above 0 and a rate.",1);
@@ -149,13 +150,13 @@ const cu=`<p><small>${rc?"Received from":"Billed to"}</small><br><b>${esc(c.name
 if(rc)return hd+`<div class="ttl"><span>PAYMENT RECEIPT</span><span>${rc.no}</span></div>${cu}<p>Date: ${fd(rc.d)} · Against invoice ${d.no}</p>
 <table><tr><td>Amount received</td><td class="n"><b>${inr(rc.a)}</b></td></tr><tr><td>Mode</td><td class="n">${lab(rc.m)}</td></tr><tr><td>Reference</td><td class="n">${esc(rc.ref)||"-"}</td></tr><tr><td>Balance after this payment</td><td class="n">${inr(rc.bal)}</td></tr></table>
 <p style="text-align:right;margin-top:24px"><small>For ${CO.name}<br>Authorised signatory</small></p></div>`;
-return hd+`<div class="ttl"><span>${d.type==="INV"?"TAX INVOICE":"QUOTATION"}</span><span>${d.no}</span></div>${cu}<p><small>Date ${fd(d.date)} · ${d.type==="INV"?"Due":"Valid until"} ${fd(d.due)}${d.qno?" · Quotation "+d.qno:""}</small></p>
+return hd+`<div class="ttl"><span>${d.type==="INV"?(+d.gst?"TAX INVOICE":"BILL OF SUPPLY"):"QUOTATION"}</span><span>${d.no}</span></div>${cu}<p><small>Date ${fd(d.date)} · ${d.type==="INV"?"Due":"Valid until"} ${fd(d.due)}${d.qno?" · Quotation "+d.qno:""}</small></p>
 ${d.from||d.to?`<p><small>Moving from ${esc(d.from)||"-"} to ${esc(d.to)||"-"}</small></p>`:""}<div class="ov"><table><tr><th>Description</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr>
 ${d.items.map(i=>`<tr><td><small>${lab(i.c)}</small><br>${esc(i.d)}</td><td class="n">${i.q}</td><td class="n">${inr(i.r)}</td><td class="n">${inr(r2(i.q*i.r))}</td></tr>`).join("")}</table></div>
 <table style="margin-top:8px"><tr><td>Subtotal</td><td class="n">${inr(t.sub)}</td></tr>${t.ds?`<tr><td>Discount</td><td class="n">- ${inr(t.ds)}</td></tr><tr><td>Taxable amount</td><td class="n">${inr(t.tx)}</td></tr>`:""}
-<tr><td>CGST @ ${d.gst/2}%</td><td class="n">${inr(t.c)}</td></tr><tr><td>SGST @ ${d.gst/2}%</td><td class="n">${inr(t.s)}</td></tr><tr class="gt"><td>Grand total</td><td class="n">${inr(t.tot)}</td></tr>
+${+d.gst?`<tr><td>CGST @ ${d.gst/2}%</td><td class="n">${inr(t.c)}</td></tr><tr><td>SGST @ ${d.gst/2}%</td><td class="n">${inr(t.s)}</td></tr>`:`<tr><td>GST</td><td class="n">Exempt</td></tr>`}<tr class="gt"><td>Grand total</td><td class="n">${inr(t.tot)}</td></tr>
 ${d.type==="INV"?`<tr><td>Paid</td><td class="n">${inr(t.paid)}</td></tr><tr class="gt"><td>Balance due</td><td class="n">${inr(t.bal)}</td></tr>`:""}</table>
-${d.notes?`<p><small>${esc(d.notes)}</small></p>`:""}<p style="text-align:center"><small>${CO.name} · ${CO.addr} · ${CO.ph} · GSTIN ${CO.gst}</small></p></div>`}
+${+d.gst?"":`<p><small>Supply is exempt from GST. No tax is charged on this ${d.type==="INV"?"bill of supply":"quotation"}.</small></p>`}${d.notes?`<p><small>${esc(d.notes)}</small></p>`:""}<p style="text-align:center"><small>${CO.name} · ${CO.addr} · ${CO.ph} · GSTIN ${CO.gst}</small></p></div>`}
 function docView(){const d=D.docs.find(x=>x.id==V.id);if(!d)return go("home"),"";const t=calc(d),inv=d.type==="INV",c=cust(d.cid);
 const wa=`https://wa.me/${c.phone.replace(/\D/g,"").length===10?CO.cc+c.phone.replace(/\D/g,""):c.phone.replace(/\D/g,"")}?text=${encodeURIComponent(`Hello ${c.name}, ${inv?"invoice":"quotation"} ${d.no} from ${CO.name}: total ${inr(t.tot)}${inv?", balance due "+inr(t.bal):""}. Call ${CO.ph}.`)}`;
 let h=`<div class="row between noprint"><h2>${d.no} ${badge(st(d))}</h2><button class="alt" onclick="go('${inv?"inv":"qtn"}')">Back</button></div><div class="card noprint"><div class="row">`;
@@ -163,7 +164,7 @@ if(inv&&t.bal>0)h+=`<button onclick="T('pf').hidden=!T('pf').hidden">Record paym
 if(!inv&&d.st!=="converted"){h+=`<button class="alt" onclick="editDoc(${d.id})">Edit (new version)</button>`;if(d.st!=="accepted")h+=`<button class="alt" onclick="setQ(${d.id},'accepted')">Mark accepted</button>`;if(d.st==="draft")h+=`<button class="alt" onclick="setQ(${d.id},'sent')">Mark sent</button>`;if(d.st!=="rejected")h+=`<button class="alt" onclick="setQ(${d.id},'rejected')">Mark rejected</button>`;if(d.st==="accepted")h+=`<button onclick="convert(${d.id})">Convert to invoice</button>`}
 if(!!inv&&!d.pay.length)h+=`<button class="alt" onclick="editDoc(${d.id})">Edit</button>`;
 if(d.inv)h+=`<button onclick="go('doc',${d.inv})">View invoice</button>`;
-h+=`<a class="btn wa" target="_blank" rel="noopener" href="${wa}">Send on WhatsApp</a></div>`;
+h+=`<button class="alt" onclick="pdfDown(${d.id})">Download PDF</button><button class="wa" onclick="pdfShare(${d.id})">Share PDF (WhatsApp)</button><a class="btn alt" target="_blank" rel="noopener" href="${wa}">WhatsApp text</a></div>`;
 if(inv){h+=`<div id="pf" hidden><div class="g2"><div><label>Amount (max ${inr(t.bal)})</label><input id="p_a" type="number" step="any" inputmode="decimal" value="${t.bal}"></div><div><label>Mode</label><select id="p_m">${MODES.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join("")}</select></div>
 <div><label>Date</label><input id="p_d" type="date" value="${today()}"></div><div><label>Reference</label><input id="p_r" placeholder="UPI ref / cheque no."></div></div><button style="margin-top:10px" onclick="pay(${d.id})">Save payment and make receipt</button></div>
 <div class="row" style="margin-top:10px"><span class="muted">Move:</span>${badge(d.mv)}${FLOW[d.mv]?`<button class="alt" onclick="mv(${d.id})">Mark ${lab(FLOW[d.mv]).toLowerCase()}</button>`:""}</div>`}
@@ -179,7 +180,45 @@ if(save())msg("Payment saved. Balance "+inr(t.bal-a)+".")}
 function mv(id){const d=D.docs.find(x=>x.id==id);const n=FLOW[d.mv];if(n==="closed"&&calc(d).bal>0)return msg("Collect the balance before closing this move.",1);d.mv=n;save();render()}
 function rcView(){const[i,p]=V.id.split(":"),d=D.docs.find(x=>x.id==i),r=d.pay.find(x=>x.id==p);
 const c=cust(d.cid),ph=c.phone.replace(/\D/g,""),w=`https://wa.me/${ph.length===10?CO.cc+ph:ph}?text=${encodeURIComponent(`Receipt ${r.no}: ${inr(r.a)} received against ${d.no}. Thank you. ${CO.name}`)}`;
-return `<div class="row between noprint"><h2>Receipt</h2><button class="alt" onclick="go('doc',${d.id})">Back</button></div><div class="card noprint"><a class="btn wa" target="_blank" rel="noopener" href="${w}">Send on WhatsApp</a></div>`+sheet(d,r)}
+return `<div class="row between noprint"><h2>Receipt</h2><button class="alt" onclick="go('doc',${d.id})">Back</button></div><div class="card noprint row"><button class="alt" onclick="pdfDown(${d.id},${r.id})">Download PDF</button><button class="wa" onclick="pdfShare(${d.id},${r.id})">Share PDF (WhatsApp)</button><a class="btn alt" target="_blank" rel="noopener" href="${w}">WhatsApp text</a></div>`+sheet(d,r)}
+
+
+/* ---------- PDF ---------- */
+function mkPdf(d,rc){const p=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),c=cust(d.cid),t=calc(d),ex=!(+d.gst),W=210,M=14,B=[31,95,168];
+const R=n=>"Rs. "+(+n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const title=rc?"PAYMENT RECEIPT":d.type==="INV"?(ex?"BILL OF SUPPLY":"TAX INVOICE"):"QUOTATION",no=rc?rc.no:d.no;let y=12,x0=M;
+try{const lg=D.logo||DEF_LOGO,pr=p.getImageProperties(lg),h=24,w=h*pr.width/pr.height;p.addImage(lg,pr.fileType,M,y,w,h);x0=M+w+5}catch(e){}
+p.setFont("helvetica","bold").setFontSize(15).setTextColor(...B).text(CO.name,x0,y+6);
+p.setFont("helvetica","normal").setFontSize(8.5).setTextColor(90,102,112);
+[CO.addr,"Phone: "+CO.ph,"Email: "+CO.email,"GSTIN: "+CO.gst].forEach((l,i)=>p.text(l,x0,y+11.5+i*4.2));
+p.setDrawColor(...B).setLineWidth(.7).line(M,y+28,W-M,y+28);y+=33;
+p.setFillColor(...B).rect(M,y,W-2*M,8,"F");p.setTextColor(255,255,255).setFont("helvetica","bold").setFontSize(11).text(title,M+3,y+5.5).text(no,W-M-3,y+5.5,{align:"right"});y+=14;
+p.setTextColor(28,38,48).setFontSize(8).setFont("helvetica","normal").text(rc?"Received from":"Billed to",M,y);
+p.setFont("helvetica","bold").setFontSize(10.5).text(c.name,M,y+5);p.setFont("helvetica","normal").setFontSize(9).text("Phone: "+c.phone,M,y+10);
+const mt=[["Date",fd(rc?rc.d:d.date)]];if(rc)mt.push(["Against invoice",d.no]);else{mt.push([d.type==="INV"?"Due date":"Valid until",fd(d.due)]);if(d.qno)mt.push(["Quotation",d.qno])}
+mt.forEach((m,i)=>{p.setTextColor(90,102,112).text(m[0],120,y+i*5);p.setTextColor(28,38,48).setFont("helvetica","bold").text(m[1],W-M,y+i*5,{align:"right"}).setFont("helvetica","normal")});y+=17;
+const head={fillColor:B,textColor:255},right={halign:"right"};
+if(rc){p.autoTable({startY:y,theme:"grid",body:[["Amount received",R(rc.a)],["Payment mode",lab(rc.m)],["Reference",rc.ref||"-"],["Invoice total",R(t.tot)],["Balance after this payment",R(rc.bal)]],styles:{fontSize:10},columnStyles:{1:right},margin:{left:M,right:M}});y=p.lastAutoTable.finalY+8}
+else{if(d.from||d.to){p.setFontSize(9).text("Moving from: "+(d.from||"-")+"   to: "+(d.to||"-"),M,y,{maxWidth:W-2*M});y+=7}
+p.autoTable({startY:y,head:[["#","Description","Qty","Rate","Amount"]],headStyles:head,styles:{fontSize:9},margin:{left:M,right:M},
+body:d.items.map((i,n)=>[n+1,lab(i.c)+": "+i.d,i.q,R(i.r),R(r2(i.q*i.r))]),didParseCell:h=>{if(h.section==="head"&&h.column.index>1)h.cell.styles.halign="right"},columnStyles:{0:{cellWidth:10},2:{halign:"right",cellWidth:16},3:right,4:right}});
+const rows=[["Subtotal",R(t.sub)]];if(t.ds)rows.push(["Discount","- "+R(t.ds)],["Taxable amount",R(t.tx)]);
+if(ex)rows.push(["GST","Exempt"]);else rows.push(["CGST @ "+d.gst/2+"%",R(t.c)],["SGST @ "+d.gst/2+"%",R(t.s)]);
+rows.push(["Grand total",R(t.tot)]);if(d.type==="INV")rows.push(["Paid",R(t.paid)],["Balance due",R(t.bal)]);
+p.autoTable({startY:p.lastAutoTable.finalY+3,theme:"plain",body:rows,styles:{fontSize:9.5,halign:"right"},margin:{left:100,right:M},
+didParseCell:h=>{if(/^(Grand total|Balance due)/.test(h.row.raw[0])){h.cell.styles.fontStyle="bold";h.cell.styles.fillColor=[238,243,249]}}});y=p.lastAutoTable.finalY+6;
+if(ex){p.setFontSize(8.5).setTextColor(90,102,112).text("Supply is exempt from GST. No tax is charged on this "+(d.type==="INV"?"bill of supply":"quotation")+".",M,y);y+=6}}
+if(d.notes){p.setFontSize(8.5).setTextColor(90,102,112).text("Notes: "+d.notes,M,y,{maxWidth:W-2*M});y+=8}
+if(y>250){p.addPage();y=20}p.setFontSize(9).setTextColor(28,38,48).text("For "+CO.name,W-M,y+8,{align:"right"}).text("Authorised signatory",W-M,y+22,{align:"right"});
+for(let i=1;i<=p.getNumberOfPages();i++){p.setPage(i);p.setDrawColor(201,209,217).setLineWidth(.3).line(M,284,W-M,284);p.setFontSize(7.5).setTextColor(90,102,112)
+.text(CO.name+" | "+CO.addr+" | "+CO.ph+" | GSTIN "+CO.gst,W/2,289,{align:"center"}).text(no+" - page "+i+" of "+p.getNumberOfPages(),W/2,293,{align:"center"})}
+return p}
+function pdfFor(id,pid){const d=D.docs.find(x=>x.id==id),rc=pid?d.pay.find(x=>x.id==pid):null;
+try{return{p:mkPdf(d,rc),n:(rc?rc.no:d.no)+".pdf",d,rc}}catch(e){msg("Could not make the PDF. Open the app once with internet so it loads fully, then try again.",1);return null}}
+function pdfDown(id,pid){const f=pdfFor(id,pid);if(f)f.p.save(f.n)}
+async function pdfShare(id,pid){const f=pdfFor(id,pid);if(!f)return;const file=new File([f.p.output("blob")],f.n,{type:"application/pdf"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:f.n,text:CO.name})}catch(e){}}
+else{f.p.save(f.n);msg("This browser cannot share files directly, so the PDF was downloaded. Attach it in WhatsApp.")}}
 
 /* ---------- settings, backup ---------- */
 function sett(){const rs=V.rs;return `<h2>Settings</h2><div class="card"><b>Company logo</b><p class="muted">Shown on every quotation, invoice and receipt.</p><img src="${D.logo||DEF_LOGO}" alt="" style="height:80px;max-width:100%;object-fit:contain" onerror="this.style.display='none'">
